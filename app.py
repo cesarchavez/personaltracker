@@ -37,13 +37,13 @@ DEFAULT_CHECKLIST_ITEMS = [
 CHECKLIST_CONFIG_PATH = Path("data") / "checklist.json"
 DEFAULT_TITLES = {
     "app_title": "Personal Tracker",
-    "tracker1_title": "Days with no drinks",
-    "tracker2_title": "Days without using delivery apps",
+    "tracker1_title": "Title Tracker1",
+    "tracker2_title": "Title Tracker2",
 }
 TITLES_CONFIG_PATH = Path("data") / "titles.json"
 DEFAULT_DESCRIPTIONS = {
-    "tracker1_description": "A tracker to mark days without drinking alcohol drinks.",
-    "tracker2_description": "A tracker to mark days without buying food on the delivery apps.",
+    "tracker1_description": "A tracker to mark days.",
+    "tracker2_description": "Another tracker to mark days.",
 }
 DESCRIPTIONS_CONFIG_PATH = Path("data") / "descriptions.json"
 DEFAULT_THEME = "night"
