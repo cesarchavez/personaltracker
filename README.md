@@ -2,6 +2,10 @@
 
 A Flask dashboard for tracking daily habits and journaling notes, with a themed carousel and world view.
 
+The app is meant to be used to to track personal habits, the trackers can be configured (most parts of the app can be easily changed and there is an small admin page to manage some of them) and all the information is stored locally on a sqlite database to ensure privacy.
+
+It also relays on several JS libraries like jquery, bootstrap, pell and lightbox.
+
 ## Features
 - Daily featured entry from `static/texts/text.xml`, with a filtered carousel
 - Default fallback images (`default.png`, `default1.png`, etc.) with a matching `_prem` fallback
