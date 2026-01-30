@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>No Alc</title>
+    <link
+      href="{{ url_for('static', filename='libraries/bootstrap.min.css') }}"
+      rel="stylesheet"
+      integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+      crossorigin="anonymous"
+    >
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  </head>
+  <body class="theme-{{ theme }} font-{{ font }}">
+    {% include "topbar.html" %}
+
+    <main class="container my-4">
+      <div class="card card-modern">
+        <div class="card-body">
+          <h2 class="text-uppercase">{{ titles.tracker1_title }}</h2>
+          <div class="display-3 fw-bold text-uppercase mt-3">{{ total }}</div>
+          <p class="text-muted">Total entries logged.</p>
+
+          {% include "calendar.html" %}
+
+          <div class="table-responsive mt-4">
+            <table class="table table-dark table-striped align-middle">
+              <thead>
+                <tr>
+                  <th scope="col">ID</th>
+                  <th scope="col">Date</th>
+                  <th scope="col">Note</th>
+                  <th scope="col">Location</th>
+                  <th scope="col">Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for entry in entries %}
+                <tr>
+                  <td>{{ entry.id }}</td>
+                  <td>{{ entry.date }}</td>
+                  <td>
+                    <span class="text-muted me-2 note-preview">{{ entry.note[:60] }}{% if entry.note|length > 60 %}...{% endif %}</span>
+                    <button class="btn btn-brand-outline btn-sm" type="button" data-bs-toggle="collapse" data-bs-target="#note-{{ entry.id }}" aria-expanded="false" aria-controls="note-{{ entry.id }}">
+                      Toggle
+                    </button>
+                    <div class="collapse mt-2" id="note-{{ entry.id }}">
+                      <div class="card card-modern">
+                        <div class="card-body">
+                          <form action="{{ url_for('tracker1_update', entry_id=entry.id) }}" method="post">
+                            <div class="mb-2">
+                              <textarea class="form-control" rows="3" name="note" required>{{ entry.note }}</textarea>
+                            </div>
+                            <button class="btn btn-brand btn-sm" type="submit">Save</button>
+                          </form>
+                        </div>
+                      </div>
+                    </div>
+                  </td>
+                  <td>{{ entry.location or "Unknown" }}</td>
+                  <td>
+                    <form action="{{ url_for('tracker1_delete', entry_id=entry.id) }}" method="post">
+                      <button class="btn btn-brand-outline btn-sm" type="submit">Delete</button>
+                    </form>
+                  </td>
+                </tr>
+                {% else %}
+                <tr>
+                  <td colspan="5" class="text-center">No entries yet.</td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script
+      src="{{ url_for('static', filename='libraries/bootstrap.bundle.min.js') }}"
+      integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+      crossorigin="anonymous"
+    ></script>
+  </body>
+</html>

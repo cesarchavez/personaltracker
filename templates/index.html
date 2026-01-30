@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ titles.app_title }}</title>
+    <link
+      href="{{ url_for('static', filename='libraries/bootstrap.min.css') }}"
+      rel="stylesheet"
+      integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+      crossorigin="anonymous"
+    >
+    <link rel="stylesheet" href="{{ url_for('static', filename='libraries/lightbox.min.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  </head>
+  <body class="theme-{{ theme }} font-{{ font }}">
+    {% include "topbar.html" %}
+
+    <main class="container my-4">
+      <div class="row g-4">
+        <div class="col-12 col-lg-6">
+          <div class="card card-modern">
+            <div class="card-body">
+              <h5 class="card-title text-uppercase">Today plan</h5>
+              {% if images %}
+              <div id="galleryCarousel" class="carousel slide carousel-frame" data-bs-ride="carousel">
+                <div class="carousel-inner">
+                  {% for image in images %}
+                  <div class="carousel-item {% if loop.first %}active{% endif %}">
+                    <a href="{{ image }}" data-lightbox="gallery" data-title="Gallery image {{ loop.index }}">
+                      <img src="{{ image }}" class="d-block w-100 carousel-image" alt="Gallery image {{ loop.index }}">
+                    </a>
+                  </div>
+                  {% endfor %}
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#galleryCarousel" data-bs-slide="prev">
+                  <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                  <span class="visually-hidden">Previous</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#galleryCarousel" data-bs-slide="next">
+                  <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                  <span class="visually-hidden">Next</span>
+                </button>
+              </div>
+              {% else %}
+              <div class="alert alert-info mb-0" role="alert">
+                No images found in <code>/static/images</code>. Add files to enable the carousel.
+              </div>
+              {% endif %}
+              <p class="text-muted mt-3 mb-0 quote-highlight">
+                {{ featured_entry.motivation or "Small disciplines repeated with consistency every day lead to great achievements gained slowly over time." }}
+              </p>
+              <div class="details-section mt-3">
+                <h6 class="details-title text-uppercase">Details</h6>
+                <div class="details-item">
+                  <span class="details-label">Name</span>
+                  <span class="details-value">{{ featured_entry.name or "Placeholder name" }}</span>
+                </div>
+                <div class="details-item">
+                  <span class="details-label">Thoughts</span>
+                  <span class="details-value">{{ featured_entry.thoughts or "Placeholder for long-form thoughts from text.xml." }}</span>
+                </div>
+              </div>
+
+            </div>
+          </div>
+          <div class="card card-modern mt-4">
+            <div class="card-body">
+              <h6 class="card-title">Journal</h6>
+              <p class="card-text">Add a notes from today to the database.</p>
+              <form action="{{ url_for('notes_add') }}" method="post" id="journalForm">
+                <div class="mb-3">
+                  <div id="journalEditor" class="pell"></div>
+                  <input type="hidden" name="notes" id="journalNotes" required>
+                </div>
+                <input type="hidden" name="location" id="notesLocation" value="Unknown">
+                <input type="hidden" name="weather" id="notesWeather" value="Unknown">
+                <div class="d-flex flex-wrap gap-2">
+                  <button class="btn btn-brand" type="submit">Save notes</button>
+                  <a class="btn btn-brand-outline" href="{{ url_for('notes') }}">See entries</a>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-3 d-flex flex-column gap-4">
+          <div class="card card-modern">
+            <div class="card-body">
+              <h6 class="card-title">{{ titles.tracker1_title }}</h6>
+              <p class="card-text">{{ descriptions.tracker1_description }}</p>
+              <form action="{{ url_for('tracker1_add') }}" method="post">
+                <div class="mb-3">
+                  <label class="form-label text-uppercase small">Note</label>
+                  <input class="form-control" type="text" name="note" placeholder="Add a quick note">
+                </div>
+                <input type="hidden" name="location" id="noalcLocation" value="Unknown">
+                <div class="d-flex flex-wrap gap-2">
+                  <button class="btn btn-brand" type="submit">New Entry</button>
+                  <a class="btn btn-brand-outline" href="{{ url_for('tracker1') }}">All entries</a>
+                </div>
+              </form>
+            </div>
+          </div>
+          <div class="card card-modern">
+            <div class="card-body">
+              <h6 class="card-title text-uppercase">Snapshot</h6>
+              <div class="table-responsive">
+                <table class="table table-dark table-striped align-middle mb-0 snapshot-table">
+                  <tbody>
+                    <tr>
+                      <th scope="row">{{ titles.tracker1_title }}</th>
+                      <td>{{ tracker1_total }}</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">{{ titles.tracker2_title }}</th>
+                      <td>{{ tracker2_total }}</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Today</th>
+                      <td>{{ today }}</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Temperature</th>
+                      <td id="temperatureValue">{{ temperature }}</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">City</th>
+                      <td id="cityValue">Locating...</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-3 d-flex flex-column gap-4">
+          <div class="card card-modern">
+            <div class="card-body">
+              <h6 class="card-title">{{ titles.tracker2_title }}</h6>
+              <p class="card-text">{{ descriptions.tracker2_description }}</p>
+              <form action="{{ url_for('tracker2_add') }}" method="post">
+                <div class="mb-3">
+                  <label class="form-label text-uppercase small">Note</label>
+                  <input class="form-control" type="text" name="note" placeholder="Add a quick note">
+                </div>
+                <input type="hidden" name="location" id="nowoltLocation" value="Unknown">
+                <div class="d-flex flex-wrap gap-2">
+                  <button class="btn btn-brand" type="submit">New Entry</button>
+                  <a class="btn btn-brand-outline" href="{{ url_for('tracker2') }}">All entries</a>
+                </div>
+              </form>
+            </div>
+          </div>
+          <div class="card card-modern">
+            <div class="card-body">
+              <h6 class="card-title text-uppercase">Daily checklist</h6>
+              {% if checklist_completed %}
+                <div class="display-6 fw-bold text-uppercase">All tasks completed!</div>
+                <div class="mt-3">
+                  <a class="btn btn-brand-outline" href="{{ url_for('checklist') }}">All Entries</a>
+                </div>
+              {% else %}
+                <form action="{{ url_for('checklist_update') }}" method="post">
+                  {% for item in checklist_items %}
+                    <div class="form-check mb-2">
+                      <input class="form-check-input" type="checkbox" id="check-{{ loop.index }}" name="item_{{ loop.index0 }}" {% if checklist_state.get(item) %}checked{% endif %}>
+                      <label class="form-check-label" for="check-{{ loop.index }}">{{ item }}</label>
+                    </div>
+                  {% endfor %}
+                  <div class="d-flex flex-wrap gap-2 mt-3">
+                    <button class="btn btn-brand" type="submit">Update checklist</button>
+                    <a class="btn btn-brand-outline" href="{{ url_for('checklist') }}">All Entries</a>
+                  </div>
+                </form>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script
+      src="{{ url_for('static', filename='libraries/bootstrap.bundle.min.js') }}"
+      integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+      crossorigin="anonymous"
+    ></script>
+    <script src="{{ url_for('static', filename='libraries/jquery.min.js') }}"></script>
+    <script src="{{ url_for('static', filename='libraries/lightbox.min.js') }}"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='libraries/pell.min.css') }}">
+    <script src="{{ url_for('static', filename='libraries/pell.min.js') }}"></script>
+    <script>
+      const journalEditor = document.getElementById("journalEditor");
+      const journalNotes = document.getElementById("journalNotes");
+      if (journalEditor && journalNotes) {
+        const editor = pell.init({
+          element: journalEditor,
+          onChange: (html) => {
+            journalNotes.value = html;
+          },
+          defaultParagraphSeparator: "p",
+          styleWithCSS: true,
+        });
+        journalNotes.value = editor.content.innerHTML;
+      }
+
+      const temperatureEl = document.getElementById("temperatureValue");
+      const cityEl = document.getElementById("cityValue");
+      const noalcLocationEl = document.getElementById("noalcLocation");
+      const nowoltLocationEl = document.getElementById("nowoltLocation");
+      const notesLocationEl = document.getElementById("notesLocation");
+      const notesWeatherEl = document.getElementById("notesWeather");
+
+      function setTemperature(value) {
+        if (temperatureEl) {
+          temperatureEl.textContent = value;
+        }
+        if (notesWeatherEl) {
+          notesWeatherEl.value = value;
+        }
+      }
+
+      function setCity(value) {
+        if (cityEl) {
+          cityEl.textContent = value;
+        }
+        if (noalcLocationEl) {
+          noalcLocationEl.value = value;
+        }
+        if (nowoltLocationEl) {
+          nowoltLocationEl.value = value;
+        }
+        if (notesLocationEl) {
+          notesLocationEl.value = value;
+        }
+      }
+
+      function fetchTemperature(lat, lon) {
+        const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m&temperature_unit=celsius`;
+        fetch(url)
+          .then((response) => response.json())
+          .then((data) => {
+            const temp = data?.current?.temperature_2m;
+            if (typeof temp === "number") {
+              setTemperature(`${temp.toFixed(1)}°C`);
+            } else {
+              setTemperature("N/A");
+            }
+          })
+          .catch(() => setTemperature("N/A"));
+      }
+
+      function fetchCity(lat, lon) {
+        const nominatimUrl = `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lon}`;
+        fetch(nominatimUrl)
+          .then((response) => response.json())
+          .then((data) => {
+            const address = data?.address || {};
+            const name =
+              address.city ||
+              address.town ||
+              address.village ||
+              address.municipality ||
+              address.county ||
+              data?.name;
+            if (name) {
+              const region = address.state ? `, ${address.state}` : "";
+              const country = address.country ? `, ${address.country}` : "";
+              setCity(`${name}${region}${country}`);
+              return;
+            }
+            return Promise.reject(new Error("No city in Nominatim response"));
+          })
+          .catch(() => {
+            const url = `https://geocoding-api.open-meteo.com/v1/reverse?latitude=${lat}&longitude=${lon}&count=10&language=en&format=json`;
+            fetch(url)
+              .then((response) => response.json())
+              .then((data) => {
+                const results = Array.isArray(data?.results) ? data.results : [];
+                const best = results.reduce((acc, item) => {
+                  if (!acc) {
+                    return item;
+                  }
+                  const accPop = typeof acc.population === "number" ? acc.population : 0;
+                  const itemPop = typeof item.population === "number" ? item.population : 0;
+                  return itemPop > accPop ? item : acc;
+                }, null);
+                if (best?.name) {
+                  const admin = best.admin1 ? `, ${best.admin1}` : "";
+                  const country = best.country ? `, ${best.country}` : "";
+                  setCity(`${best.name}${admin}${country}`);
+                } else {
+                  setCity("Unknown");
+                }
+              })
+              .catch(() => setCity("Unknown"));
+          });
+      }
+
+      if ("geolocation" in navigator) {
+        navigator.geolocation.getCurrentPosition(
+          (position) => {
+            fetchTemperature(position.coords.latitude, position.coords.longitude);
+            fetchCity(position.coords.latitude, position.coords.longitude);
+          },
+          () => {
+            setTemperature("Location denied");
+            setCity("Location denied");
+          },
+          { timeout: 8000 }
+        );
+      } else {
+        setTemperature("Unsupported");
+        setCity("Unsupported");
+      }
+    </script>
+  </body>
+</html>

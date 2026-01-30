@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Admin</title>
+    <link
+      href="{{ url_for('static', filename='libraries/bootstrap.min.css') }}"
+      rel="stylesheet"
+      integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+      crossorigin="anonymous"
+    >
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  </head>
+  <body class="theme-{{ theme }} font-{{ font }}">
+    {% include "topbar.html" %}
+
+    <main class="container my-4">
+      <div class="row g-4">
+        <div class="col-12 col-lg-6 d-flex flex-column gap-4">
+          <div class="card card-modern">
+            <div class="card-body">
+              <h5 class="card-title text-uppercase">XML Entries</h5>
+              <p class="text-muted">Edit the XML entries used for the daily featured content.</p>
+              <form action="{{ url_for('wadmin_xml') }}" method="post">
+                <div class="mb-3">
+                  <textarea class="form-control" name="xml_content" rows="12">{{ xml_content }}</textarea>
+                </div>
+                <button class="btn btn-brand" type="submit">Save XML</button>
+              </form>
+            </div>
+          </div>
+
+          <div class="card card-modern">
+            <div class="card-body">
+              <h5 class="card-title text-uppercase">Tracker Titles</h5>
+              <p class="text-muted">Update the app title and tracker labels.</p>
+              <form action="{{ url_for('wadmin_titles') }}" method="post">
+                <div class="mb-3">
+                  <label class="form-label">App title</label>
+                  <input class="form-control" type="text" name="app_title" value="{{ titles.app_title }}">
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">Tracker 1 title</label>
+                  <input class="form-control" type="text" name="tracker1_title" value="{{ titles.tracker1_title }}">
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">Tracker 2 title</label>
+                  <input class="form-control" type="text" name="tracker2_title" value="{{ titles.tracker2_title }}">
+                </div>
+                <button class="btn btn-brand" type="submit">Save Titles</button>
+              </form>
+            </div>
+          </div>
+          <div class="card card-modern">
+            <div class="card-body">
+              <h5 class="card-title text-uppercase">Tracker Descriptions</h5>
+              <p class="text-muted">Update the tracker card descriptions.</p>
+              <form action="{{ url_for('wadmin_descriptions') }}" method="post">
+                <div class="mb-3">
+                  <label class="form-label">Tracker 1 description</label>
+                  <textarea class="form-control" name="tracker1_description" rows="3">{{ descriptions.tracker1_description }}</textarea>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">Tracker 2 description</label>
+                  <textarea class="form-control" name="tracker2_description" rows="3">{{ descriptions.tracker2_description }}</textarea>
+                </div>
+                <button class="btn btn-brand" type="submit">Save Descriptions</button>
+              </form>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-lg-6 d-flex flex-column gap-4">
+          <div class="card card-modern">
+            <div class="card-body">
+              <h5 class="card-title text-uppercase">Daily Checklist Items</h5>
+              <p class="text-muted">One item per line.</p>
+              <form action="{{ url_for('wadmin_checklist') }}" method="post">
+                <div class="mb-3">
+                  <textarea class="form-control" name="checklist_items" rows="16">{% for item in checklist_items %}{{ item }}{% if not loop.last %}
+{% endif %}{% endfor %}</textarea>
+                </div>
+                <button class="btn btn-brand" type="submit">Save Checklist</button>
+              </form>
+            </div>
+          </div>
+
+          <div class="card card-modern">
+            <div class="card-body">
+              <h5 class="card-title text-uppercase">Theme</h5>
+              <p class="text-muted">Switch between day and night styles.</p>
+              <form action="{{ url_for('wadmin_theme') }}" method="post">
+                <div class="mb-3">
+                  <select class="form-select" name="theme">
+                    <option value="night" {% if theme == 'night' %}selected{% endif %}>Night</option>
+                    <option value="day" {% if theme == 'day' %}selected{% endif %}>Day</option>
+                    <option value="80s" {% if theme == '80s' %}selected{% endif %}>80s</option>
+                  </select>
+                </div>
+                <button class="btn btn-brand" type="submit">Save Theme</button>
+              </form>
+            </div>
+          </div>
+          <div class="card card-modern">
+            <div class="card-body">
+              <h5 class="card-title text-uppercase">Font</h5>
+              <p class="text-muted">Pick the font for the site.</p>
+              <form action="{{ url_for('wadmin_font') }}" method="post">
+                <div class="mb-3">
+                  <select class="form-select" name="font">
+                    <option value="roboto" {% if font == 'roboto' %}selected{% endif %}>Roboto</option>
+                    <option value="oswald" {% if font == 'oswald' %}selected{% endif %}>Oswald</option>
+                    <option value="macondo" {% if font == 'macondo' %}selected{% endif %}>Macondo</option>
+                  </select>
+                </div>
+                <button class="btn btn-brand" type="submit">Save Font</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script
+      src="{{ url_for('static', filename='libraries/bootstrap.bundle.min.js') }}"
+      integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+      crossorigin="anonymous"
+    ></script>
+  </body>
+</html>

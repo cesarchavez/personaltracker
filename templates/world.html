@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>World View</title>
+    <link
+      href="{{ url_for('static', filename='libraries/bootstrap.min.css') }}"
+      rel="stylesheet"
+      integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+      crossorigin="anonymous"
+    >
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  </head>
+  <body class="theme-{{ theme }} font-{{ font }}">
+    {% include "topbar.html" %}
+
+    <main class="container my-4">
+      <div class="card card-modern">
+        <div class="card-body">
+          <h2 class="text-uppercase">World View</h2>
+          <p class="text-muted">Smiley markers show where entries were recorded.</p>
+
+          <div class="world-map">
+            <div class="continent-layer continent-america">
+              <span class="continent-label">America</span>
+            </div>
+            <div class="continent-layer continent-europe">
+              <span class="continent-label">Europe</span>
+            </div>
+            <div class="continent-layer continent-africa">
+              <span class="continent-label">Africa</span>
+            </div>
+            <div class="continent-layer continent-asia">
+              <span class="continent-label">Asia</span>
+            </div>
+            <div class="continent-layer continent-oceania">
+              <span class="continent-label">Oceania</span>
+            </div>
+            {% for marker in markers %}
+              <span class="continent-marker" style="left: calc({{ marker.x }}% + {{ marker.dx }}px); top: calc({{ marker.y }}% + {{ marker.dy }}px);" title="{{ marker.continent }}">😌</span>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script
+      src="{{ url_for('static', filename='libraries/bootstrap.bundle.min.js') }}"
+      integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+      crossorigin="anonymous"
+    ></script>
+  </body>
+</html>

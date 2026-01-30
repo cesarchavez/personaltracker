@@ -1,0 +1,54 @@
+<div class="calendar-card mt-4">
+  <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+    <h5 class="text-uppercase mb-0">This Month</h5>
+    <form class="d-flex align-items-center gap-2" method="get" action="{{ url_for(request.endpoint) }}">
+      <label class="form-label text-uppercase small mb-0">Month</label>
+      <select class="form-select form-select-sm" name="month">
+        {% for m in range(1, 13) %}
+          <option value="{{ m }}" {% if m == calendar_data.month_num %}selected{% endif %}>{{ m }}</option>
+        {% endfor %}
+      </select>
+      <label class="form-label text-uppercase small mb-0">Year</label>
+      <select class="form-select form-select-sm" name="year">
+        {% for y in range(calendar_data.year - 2, calendar_data.year + 3) %}
+          <option value="{{ y }}" {% if y == calendar_data.year %}selected{% endif %}>{{ y }}</option>
+        {% endfor %}
+      </select>
+      <button class="btn btn-brand-outline btn-sm" type="submit">Go</button>
+    </form>
+  </div>
+  <div class="calendar-grid">
+    <div class="calendar-cell calendar-header">Mon</div>
+    <div class="calendar-cell calendar-header">Tue</div>
+    <div class="calendar-cell calendar-header">Wed</div>
+    <div class="calendar-cell calendar-header">Thu</div>
+    <div class="calendar-cell calendar-header">Fri</div>
+    <div class="calendar-cell calendar-header">Sat</div>
+    <div class="calendar-cell calendar-header">Sun</div>
+    {% for week in calendar_data.weeks %}
+      {% for day in week %}
+        <div class="calendar-cell {% if day == 0 %}calendar-empty{% endif %}">
+          {% if day != 0 %}
+            <a class="calendar-day-link" href="{{ url_for(request.endpoint, date='%04d-%02d-%02d'|format(calendar_data.year, calendar_data.month_num, day), month=calendar_data.month_num, year=calendar_data.year) }}">
+              <span class="calendar-day">{{ day }}</span>
+            </a>
+            {% if day in calendar_data.day_counts %}
+              <span class="calendar-dots" aria-label="Entry logged">
+                {% if calendar_data.day_counts[day] >= 3 %}
+                  <span class="calendar-dot"></span>
+                  <span class="calendar-dot"></span>
+                  <span class="calendar-dot"></span>
+                {% elif calendar_data.day_counts[day] == 2 %}
+                  <span class="calendar-dot"></span>
+                  <span class="calendar-dot"></span>
+                {% else %}
+                  <span class="calendar-dot"></span>
+                {% endif %}
+              </span>
+            {% endif %}
+          {% endif %}
+        </div>
+      {% endfor %}
+    {% endfor %}
+  </div>
+</div>
