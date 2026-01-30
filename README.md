@@ -4,7 +4,6 @@ A Flask dashboard for tracking daily habits and journaling notes, with a themed 
 
 ## Features
 - Daily featured entry from `static/texts/text.xml`, with a filtered carousel
-- Lucky view using `_prem` images
 - Default fallback images (`default.png`, `default1.png`, etc.) with a matching `_prem` fallback
 - Reset button rotates the featured entry and fallback default image
 - Tracker titles configurable via `/wadmin`
@@ -68,8 +67,8 @@ python -c "from app import create_user; create_user('alice', 'newpass')"
 ```
 
 ## Notes
-- Images go in `static/images` (Lucky images in `static/images/prem` with `_prem` suffix).
-- Optional default fallback images use `default.png`, `default1.png`, `default2.png`, etc. and match to `default_prem.png`, `default1_prem.png`, etc. in `static/images/prem`.
+- Images go in `static/images`.
+- Optional default fallback images use `default.png`, `default1.png`, `default2.png`, etc. 
 - Text entries are defined in `static/texts/text.xml`.
 - The SQLite database is created at `trackerdata.db` in the project root.
 - Deleting `trackerdata.db` resets all data and users; the app will recreate empty tables on next startup.
